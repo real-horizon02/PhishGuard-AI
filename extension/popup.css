@@ -1,0 +1,407 @@
+/* ============================================================
+   PhishGuard AI - Popup Styles
+   SOC-style dark theme with neon accents
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 520px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0a0a1a;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0d1117, #161b22);
+  border-bottom: 1px solid #00f5ff22;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shield-icon {
+  font-size: 28px;
+  filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.5));
+}
+
+.header-brand h1 {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00f5ff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #00e67615;
+  border: 1px solid #00e67633;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #00e676;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e676;
+  animation: statusPulse 2s ease infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); }
+}
+
+/* ============================================================
+   Risk Gauge
+   ============================================================ */
+
+.risk-gauge-section {
+  padding: 20px 20px 12px;
+  text-align: center;
+}
+
+.gauge-container {
+  position: relative;
+  width: 200px;
+  margin: 0 auto;
+  transition: filter 0.3s ease;
+}
+
+.gauge-container.gauge-alert {
+  animation: gaugeFlash 0.5s ease 3;
+}
+
+@keyframes gaugeFlash {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.5) drop-shadow(0 0 20px rgba(255, 23, 68, 0.8)); }
+}
+
+.gauge-svg {
+  width: 100%;
+  height: auto;
+}
+
+.gauge-score {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  font-weight: 800;
+  color: #00f5ff;
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+}
+
+.gauge-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.gauge-label[data-level="SAFE"] { color: #00e676; }
+.gauge-label[data-level="LOW"] { color: #69f0ae; }
+.gauge-label[data-level="MEDIUM"] { color: #ffd600; }
+.gauge-label[data-level="HIGH"] { color: #ff6d00; }
+.gauge-label[data-level="CRITICAL"] { color: #ff1744; text-shadow: 0 0 10px rgba(255, 23, 68, 0.5); }
+
+.current-page {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   Stats Row
+   ============================================================ */
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 20px 16px;
+}
+
+.stat-card {
+  background: #111927;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: #00f5ff33;
+  background: #151f30;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00f5ff;
+  line-height: 1.2;
+}
+
+.stat-value[data-level="SAFE"] { color: #00e676; font-size: 13px; }
+.stat-value[data-level="LOW"] { color: #69f0ae; font-size: 13px; }
+.stat-value[data-level="MEDIUM"] { color: #ffd600; font-size: 13px; }
+.stat-value[data-level="HIGH"] { color: #ff6d00; font-size: 13px; }
+.stat-value[data-level="CRITICAL"] { color: #ff1744; font-size: 13px; }
+
+.stat-label {
+  font-size: 10px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   Threats Section
+   ============================================================ */
+
+.threats-section {
+  padding: 0 20px 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.threat-count {
+  background: #ff174422;
+  color: #ff4466;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.threats-list {
+  max-height: 160px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.threats-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.threats-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.threats-list::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+.no-threats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  color: #555;
+  font-size: 13px;
+}
+
+.no-threats-icon {
+  font-size: 20px;
+}
+
+.threat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #111927;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  transition: all 0.2s;
+}
+
+.threat-item:hover {
+  background: #151f30;
+  border-color: #ff174433;
+}
+
+.threat-item[data-level="CRITICAL"] {
+  border-left: 3px solid #ff1744;
+}
+
+.threat-item[data-level="HIGH"] {
+  border-left: 3px solid #ff6d00;
+}
+
+.threat-item[data-level="MEDIUM"] {
+  border-left: 3px solid #ffd600;
+}
+
+.threat-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.threat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.threat-domain {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threat-reason {
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threat-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.threat-score {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff4466;
+}
+
+.threat-time {
+  font-size: 10px;
+  color: #555;
+}
+
+/* ============================================================
+   Actions
+   ============================================================ */
+
+.actions-section {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 16px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  background: linear-gradient(135deg, #00f5ff22, #7c4dff22);
+  color: #00f5ff;
+  border: 1px solid #00f5ff33;
+}
+
+.action-btn:hover {
+  background: linear-gradient(135deg, #00f5ff33, #7c4dff33);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 245, 255, 0.15);
+}
+
+.action-btn-secondary {
+  background: #111927;
+  color: #888;
+  border: 1px solid #1e293b;
+}
+
+.action-btn-secondary:hover {
+  background: #151f30;
+  color: #00f5ff;
+  border-color: #00f5ff33;
+  box-shadow: none;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid #1e293b;
+  font-size: 11px;
+  color: #444;
+}
+
+.popup-footer a {
+  color: #00f5ff88;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.popup-footer a:hover {
+  color: #00f5ff;
+}

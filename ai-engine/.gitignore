@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Models & Data
+models/*.pkl
+*.pkl
+*.joblib
+*.h5
+*.onnx
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environment
+.env

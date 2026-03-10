@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ============================================================
+   PhishGuard AI - Dashboard Global Styles
+   SOC-style dark theme with neon cyber accents
+   ============================================================ */
+
+/* CSS linter ignore for Tailwind v4 at-rule */
+@theme {
+  --color-bg-primary: #050510;
+  --color-bg-secondary: #0a0f1e;
+  --color-bg-card: #0d1225;
+  --color-bg-card-hover: #111832;
+  --color-border: #1a2040;
+  --color-border-glow: #00f5ff22;
+  --color-cyan: #00f5ff;
+  --color-purple: #7c4dff;
+  --color-green: #00e676;
+  --color-red: #ff1744;
+  --color-orange: #ff6d00;
+  --color-yellow: #ffd600;
+  --color-text-primary: #e8ecf4;
+  --color-text-secondary: #7a8ba8;
+  --color-text-muted: #4a5568;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1a2040; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3060; }
+
+/* Card base */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.05);
+}
+
+/* Animate-in */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Neon glow text */
+.neon-text {
+  text-shadow: 0 0 10px currentColor, 0 0 30px currentColor;
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease infinite;
+}
+
+/* Grid pattern background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Recharts tooltip customization */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}

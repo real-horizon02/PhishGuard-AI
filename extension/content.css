@@ -1,0 +1,354 @@
+/**
+ * PhishGuard AI - Content Script Styles
+ * Injected CSS for risk badges, tooltips, warnings, and banners.
+ */
+
+/* ============================================================
+   Risk Badges on Links
+   ============================================================ */
+
+.phishguard-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  font-size: 10px;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+  animation: phishguard-pulse 2s ease-in-out infinite;
+}
+
+@keyframes phishguard-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ============================================================
+   Hover Tooltip
+   ============================================================ */
+
+.phishguard-tooltip {
+  background: #1a1a2e;
+  border: 1px solid #00f5ff44;
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-width: 280px;
+  max-width: 380px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 245, 255, 0.1);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #e0e0e0;
+  font-size: 13px;
+  z-index: 2147483647;
+  backdrop-filter: blur(12px);
+}
+
+.phishguard-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.phishguard-tooltip-icon {
+  font-size: 18px;
+}
+
+.phishguard-tooltip-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #00f5ff;
+  letter-spacing: 0.5px;
+}
+
+.phishguard-tooltip-score {
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.phishguard-tooltip-score[data-level="CRITICAL"] {
+  background: #ff174422;
+  color: #ff4466;
+  border: 1px solid #ff174444;
+}
+
+.phishguard-tooltip-score[data-level="HIGH"] {
+  background: #ff6d0022;
+  color: #ff8c42;
+  border: 1px solid #ff6d0044;
+}
+
+.phishguard-tooltip-score[data-level="MEDIUM"] {
+  background: #ffd60022;
+  color: #ffea70;
+  border: 1px solid #ffd60044;
+}
+
+.phishguard-tooltip-reasons div {
+  padding: 3px 0;
+  font-size: 12px;
+  color: #b0b0b0;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Security Warning Overlay
+   ============================================================ */
+
+.phishguard-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647;
+  animation: phishguard-fadeIn 0.3s ease;
+}
+
+@keyframes phishguard-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.phishguard-warning-box {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border: 2px solid #ff1744;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 520px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(255, 23, 68, 0.3), 0 24px 48px rgba(0, 0, 0, 0.5);
+  animation: phishguard-scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes phishguard-scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.phishguard-warning-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: phishguard-shake 0.5s ease-in-out;
+}
+
+@keyframes phishguard-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.phishguard-warning-title {
+  color: #ff1744;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+}
+
+.phishguard-warning-subtitle {
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.phishguard-warning-details {
+  background: #0a0a1a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.phishguard-warning-score {
+  color: #ff6d00;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.phishguard-warning-reasons {
+  color: #b0b0b0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.phishguard-warning-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.phishguard-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.phishguard-btn-safe {
+  background: linear-gradient(135deg, #00e676, #00c853);
+  color: #0a0a1a;
+}
+
+.phishguard-btn-safe:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 230, 118, 0.4);
+}
+
+.phishguard-btn-danger {
+  background: transparent;
+  color: #888;
+  border: 1px solid #444;
+}
+
+.phishguard-btn-danger:hover {
+  border-color: #ff1744;
+  color: #ff1744;
+}
+
+/* ============================================================
+   Input Warning
+   ============================================================ */
+
+.phishguard-input-warning {
+  background: #ff174422;
+  color: #ff6b6b;
+  border: 1px solid #ff174444;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  margin-top: 6px;
+  animation: phishguard-fadeIn 0.3s ease;
+}
+
+/* ============================================================
+   Email Warning Banner
+   ============================================================ */
+
+.phishguard-email-warning {
+  background: linear-gradient(135deg, #ff174415, #ff6d0015);
+  border: 1px solid #ff174444;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  color: #ff6b6b;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Threat Banner (top of page)
+   ============================================================ */
+
+.phishguard-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2147483646;
+  animation: phishguard-slideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes phishguard-slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.phishguard-banner-hide {
+  animation: phishguard-slideUp 0.3s ease forwards;
+}
+
+@keyframes phishguard-slideUp {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+.phishguard-banner[data-level="CRITICAL"] {
+  background: linear-gradient(135deg, #b71c1c, #d32f2f);
+}
+
+.phishguard-banner[data-level="HIGH"] {
+  background: linear-gradient(135deg, #e65100, #f57c00);
+}
+
+.phishguard-banner[data-level="MEDIUM"] {
+  background: linear-gradient(135deg, #f57f17, #fbc02d);
+}
+
+.phishguard-banner-content {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.phishguard-banner-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.phishguard-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: white;
+}
+
+.phishguard-banner-text strong {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.phishguard-banner-text span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.phishguard-banner-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.phishguard-banner-close:hover {
+  background: rgba(255, 255, 255, 0.35);
+}

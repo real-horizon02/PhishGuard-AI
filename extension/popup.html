@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-brand">
+        <span class="shield-icon">🛡️</span>
+        <div>
+          <h1>PhishGuard AI</h1>
+          <span class="header-subtitle">Intelligent Threat Detection</span>
+        </div>
+      </div>
+      <div class="header-status" id="api-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Current Page Risk Gauge -->
+    <section class="risk-gauge-section">
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00e676" />
+              <stop offset="33%" stop-color="#ffd600" />
+              <stop offset="66%" stop-color="#ff6d00" />
+              <stop offset="100%" stop-color="#ff1744" />
+            </linearGradient>
+          </defs>
+          <!-- Background arc -->
+          <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#1a1a2e" stroke-width="14" stroke-linecap="round"/>
+          <!-- Value arc -->
+          <path id="gauge-arc" d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="url(#gaugeGradient)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
+          <!-- Needle -->
+          <line id="gauge-needle" x1="100" y1="110" x2="100" y2="35" stroke="#00f5ff" stroke-width="3" stroke-linecap="round" transform="rotate(-90, 100, 110)"/>
+          <circle cx="100" cy="110" r="6" fill="#00f5ff"/>
+        </svg>
+        <div class="gauge-score" id="risk-score">0</div>
+        <div class="gauge-label" id="threat-level">Analyzing...</div>
+      </div>
+      <div class="current-page" id="current-domain">—</div>
+    </section>
+
+    <!-- Session Stats -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-threats">0</div>
+        <div class="stat-label">Threats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sites">0</div>
+        <div class="stat-label">Sites Visited</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-session">0m</div>
+        <div class="stat-label">Session</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-risk-level">SAFE</div>
+        <div class="stat-label">Day Risk</div>
+      </div>
+    </section>
+
+    <!-- Recent Threats -->
+    <section class="threats-section">
+      <h2 class="section-title">
+        <span>Recent Threats</span>
+        <span class="threat-count" id="threat-count">0</span>
+      </h2>
+      <div class="threats-list" id="threats-list">
+        <div class="no-threats">
+          <span class="no-threats-icon">✅</span>
+          <span>No threats detected this session</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions-section">
+      <button class="action-btn" id="btn-scan">
+        <span>🔍</span> Scan Current Page
+      </button>
+      <button class="action-btn action-btn-secondary" id="btn-dashboard">
+        <span>📊</span> Open Dashboard
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span>PhishGuard AI v1.0.0</span>
+      <a href="#" id="btn-settings">Settings</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
